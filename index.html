@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Notas Adicionales</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+             <header>
+                <h1>BANDA DE MÚSICA U.E.T.H.P. JUPAPINA</h1>
+                <p class="subtitle">Prof. Humberto Yupanqui C.</p>
+                <p class="intro">
+                  Este formulario está dirigido a los estudiantes que forman parte de la Banda de Música,
+                  en reconocimiento a su destacada participación en los desfiles de julio y agosto.
+                </p>
+              </header>
+        <form id="studentForm">
+            <label>Cedula Identidad (Sin extensión):</label>
+            <input type="text" id="ci" name="ci" placeholder="Ej: 1543678" required>
+
+            <label for="nombre">Nombres</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" placeholder="Ej: Mamani Ramos" required>
+
+            <label>Curso:</label>
+            <select id="curso" required>
+              <option value="">Seleccione un curso</option>
+              <option>5TO PRIMARIA</option>
+              <option>6TO PRIMARIA</option>
+              <option>1RO SECUNDARIA</option>
+              <option>2DO SECUNDARIA</option>
+              <option>3RO SECUNDARIA</option>
+              <option>4TO SECUNDARIA</option>
+              <option>5TO SECUNDARIA</option>
+              <option>6TO SECUNDARIA</option>
+            </select>
+        
+            <label for="area">Seleccione una materia o área en la que desea tener los 5 pts. adicionales</label>
+            <select id="area" name="area" required>
+                <option value="" disabled selected>Seleccione el área</option>
+                <option value="Comunicación y Lenguajes">COMUNICACIÓN Y LENGUAJES: CASTELLANA Y ORIGINARIA</option>
+                <option value="Lenguaje Extranjera">LENGUA EXTRANJERA</option>
+                <option value="Ciencias Sociales">CIENCIAS SOCIALES</option>
+                <option value="Educación Física y Deportes">EDUCACIÓN FÍSICA Y DEPORTES</option>
+                <option value="Educación Musical">EDUCACIÓN MUSICAL</option>
+                <option value="Artes Plásticas y Visuales">ARTES PLÁSTICAS Y VISUALES</option>
+                <option value="Matemática">MATEMÁTICA</option>
+                <option value="Técnica Tecnológica General">TÉCNICA TECNOLÓGICA GENERAL</option>
+                <option value="Ciencias Naturales: Biología - Geografía">CIENCIA NATURALES: BIOLOGÍA - GEOGRAFÍA</option>
+                <option value="Valores Espiritualidades y Religiones">VALORES, ESPIRITUALIDADES Y RELIGIONES</option>
+                <option value="Psicología">PSICOLOGÍA</option>
+                <option value="Física">FÍSICA</option>
+                <option value="Química">QUIMICA</option>
+                <option value="Ciencias Sociales">CIENCIAS SOCIALES</option>
+                <option value="Transformación de Alimentos">TRANSFORMACIÓN DE ALIMENTOS</option>
+                <option value="Electrónica">ELECTRÓNICA</option>
+                <option value="Computación">COMPUTACIÓN</option>
+
+                <!-- Más áreas -->
+            </select>
+        
+            <label for="maestro">Seleccione al Maestro(a) que pasa la materia o área</label>
+            <select id="maestro" name="maestro" required>
+                <option value="" disabled selected>Seleccione el maestro(a)</option>
+                <option value="Prof. Humberto Yupanqui C.">Prof. Humberto Yupanqui C.</option>
+                <option value="Prof. Raúl Mamani Mamani">Prof. Raúl Mamani Mamani</option>
+                <option value="Prof. Alfonso Castillo Chura">Prof. Alfonso Castillo Chura</option>
+                <option value="Prof. Tito Condori Mayta">Prof. Tito Condori Mayta</option>
+                <option value="Prof. Rene Blanco Rodriguez">Prof. Rene Blanco Rodriguez</option>
+                <option value="Prof. Soledad Condori Herrera">Prof. Soledad Condori Herrera</option>
+                <option value="Prof. Marina M. Macias Cruz">Prof. Marina M. Macias Cruz</option>
+                <option value="Prof. Lilian G. Chambi Jiménez">Prof. Lilian G. Chambi Jiménez</option>
+                <option value="Prof. Vanesa Patty Gutiérrez">Prof. Vanesa Patty Gutiérrez</option>
+                <option value="Prof. Tomas V. Mamani Salas">Prof. Tomas V. Mamani Salas</option>
+                <option value="Prof. Enzo R. Aquino S.">Prof. Enzo R. Aquino S.</option>
+                <option value="Prof. Grover Achata">Prof. Grover Achata</option>
+                <option value="Prof. Jhavana">Giovana E. Larico P.</option>
+                <option value="Prof. Julian F. Alvarado Arraya">Prof. Julian F. Alvarado Arraya</option>
+                <option value="Prof. Gonzalo Choque">Prof. Gonzalo Choque</option>
+                <option value="Prof. Juan Calle Q.">Prof. Juan Calle Q.</option>
+                <!-- Más maestros -->
+            </select>
+
+            <label for="descripcion">¿Participó de manera responsable en todas las actividades (ensayos, desfiles, aportes y otros compromisos)?</label>
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Ej: Entregué todos los aportes a tiempo, asistí a ensayos y desfiles..." required></textarea>
+            
+<!-- Botón de envío con spinner integrado -->
+<div class="send-container">
+    <button type="submit" id="sendList">Enviar</button>
+    <div id="loading" class="loading" style="display:none;">
+        <span class="spinner"></span>
+        <span class="loading-text">⏳ Procesando tus notas...</span>
+    </div>
+</div>
+
+
+  <!-- Modal -->
+  <div id="modal" class="modal" style="display:none; position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index: 9999;">
+    <div class="modal-contenido" style="background:#fff; padding: 20px 30px; border-radius: 12px; max-width: 400px; text-align: center; font-family: 'Segoe UI', Tahoma, sans-serif;">
+      <p id="modal-mensaje">✅ ¡Formulario enviado correctamente!</p>
+      <button id="cerrar-modal" style="margin: 8px 10px; padding: 8px 16px; border:none; border-radius:6px; background:#888; color:#fff; cursor:pointer;">Cerrar</button>
+      <button id="descargarPDF" style="margin: 8px 10px; padding: 8px 16px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; display:none;">Descargar PDF</button>
+    </div>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  
+    <script src="script.js"></script>
+
+</body>
+</html>
