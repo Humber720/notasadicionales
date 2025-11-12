@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cerrarModal = document.getElementById("cerrar-modal");
   const descargarPDF = document.getElementById("descargarPDF");
 
-  const urlSheetBest = "https://api.sheetbest.com/sheets/324595d8-87fa-452d-93b3-2fffbad1ccfd";
+  const urlSheetBest = "https://api.sheetbest.com/sheets/fe3ae348-638a-4e60-9dcd-ad70dcb3273c";
 
   let lastData = null; // Guardar último dato enviado para PDF
 
