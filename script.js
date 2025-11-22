@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cerrarModal = document.getElementById("cerrar-modal");
   const descargarPDF = document.getElementById("descargarPDF");
 
-  const urlSheetBest = "https://api.sheetbest.com/sheets/fe3ae348-638a-4e60-9dcd-ad70dcb3273c";
+  const urlSheetBest = "https://api.sheetbest.com/sheets/79140c32-34e9-42b4-959b-562bdb0a87b8";
 
   let lastData = null; // Guardar último dato enviado para PDF
 
@@ -114,3 +114,4 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.style.display = "none";
   });
 });
+
